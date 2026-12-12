@@ -25,3 +25,8 @@ For the client you would just create the socket then connect
 
 Then after that, you've established a connection and the system will accept
 traffic... I think
+
+12/12/2026: I get it now, if the client connection disappears before the server completes then 
+the server doesn't know where to close.
+
+I'm going to see what it tries to read whenever the client closes prematurely...

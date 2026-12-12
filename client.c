@@ -40,7 +40,16 @@ int main(int argc, char const* argv[]){
 	send(client_fd, message, strlen(message), 0);
 
 	ssize_t valread;
-	valread = read(client_fd, buffer, 1024-1);
+	valread = read(client_fd, buffer, 1024 - 1);
+	printf("%s\n", buffer);
+
+	char message_2[30] = {0};
+	printf("send a message to the server:");
+	scanf("%s", message_2);
+	printf("message sent: %s\n", message_2);
+	send(client_fd, message_2, strlen(message_2), 0);
+
+	valread = read(client_fd, buffer, 1024 - 1);
 	printf("%s\n", buffer);
 
 	//bool end_transmission = false;

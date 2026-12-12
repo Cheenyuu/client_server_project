@@ -65,7 +65,7 @@ int main(int argc, char const* argv[]){
 	}
 
 	ssize_t valread;
-	while(end_transmission == false){
+	/*while(end_transmission == false){
 		buffer = (char*)malloc(sizeof(char) * 1024);
 		//I would need to reallocate it, freeing it means...
 		valread = read(new_socket, buffer, 1024 - 1);
@@ -77,7 +77,35 @@ int main(int argc, char const* argv[]){
 		//can i free the buffer?
 		free(buffer);
 
+	}*/
+	/*
+	buffer = (char*)malloc(sizeof(char) * 1024);
+	valread = read(new_socket, buffer, 1024 - 1);
+	printf("recieved message: %s\n", buffer);
+	printf("sending return message...\n");
+	send(new_socket, buffer, strlen(buffer), 0);
+	free(buffer);
+
+	buffer = (char*)malloc(sizeof(char) * 1024);
+	valread = read(new_socket, buffer, 1024 - 1);
+	printf("recieved message: %s\n", buffer);
+	printf("sending return message...\n");
+	send(new_socket, buffer, strlen(buffer), 0);
+	free(buffer);
+	*/
+
+	//in principle this is the same code, but what's happening whenever that's different?
+	int tranmission_number = 0;
+	while(tranmission_number < 2){
+		buffer = (char*)malloc(sizeof(char) * 1024);
+		valread = read(new_socket, buffer, 1024 - 1);
+		printf("recieved message: %s\n", buffer);
+		printf("sending return message...\n");
+		send(new_socket, buffer, strlen(buffer), 0);
+		free(buffer);
+		tranmission_number++;
 	}
+
 
 	close(new_socket);
 	close(*server_fd);
