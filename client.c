@@ -6,6 +6,33 @@
 #include <stdlib.h>
 #define PORT 8080
 
+//stackoverflow.com/questions/20064850/how-to-input-multi-word-string-in-c
+#define OK 0
+#define NO_INPUT 1
+#define TOO_LONG 2
+static int getLine(char *prompt, char *buff, size_t size){
+	int ch, extra;
+
+	if(prompt != NULL){
+		printf("%s", prompt);
+		fflush(stdout);
+	}
+	if(fgets(buff, size, stdin) == NULL){
+		return NO_INPUT;
+	}
+
+	if(buff[strlen(buff)-1] != '\n'){
+		extra = 0;
+		while(((ch = getchar()) != '\n') && (ch != EOF)){
+			extra = 1;
+		}
+		return(extra == 1) ? TOO_LONG : OK;
+	}
+
+	buff[strlen(buff)] = '\0';
+	return OK;
+}
+
 int main(int argc, char const* argv[]){
 
 	int status, client_fd;
@@ -43,16 +70,26 @@ int main(int argc, char const* argv[]){
 	printf("%s\n", buffer);
 	*/
 
-	char* message = (char*)malloc(sizeof(char) * 30);
-	char* buffer = (char*)malloc(sizeof(char) * 1024);
+	char* message;
+	char* buffer;
 	int transmission_number = 0;
 	bool transmission = true;
 	ssize_t valsend, valread;
+	int rc;
 
 	while(transmission == true){
-		message = (char*)malloc(sizeof(char) * 30);
-		printf("send message to server:");
-		scanf("%s", message);
+		message = (char*)malloc(sizeof(char) * 1024);
+		//printf("send messsage to server: ");
+		//scanf("%s", message);
+		rc = getLine("send message to server: ", message, sizeof(message));
+		if(rc == NO_INPUT){
+			printf("\nPlease send a message\n");
+			continue;
+		}
+		if(rc == TOO_LONG){
+			printf("\nShorten message please\n");
+		}
+
 		valsend = send(client_fd, message, strlen(message), 0);
 		if(valsend == -1){
 			transmission = false;
