@@ -49,8 +49,6 @@ int main(int argc, char const* argv[]){
 	//set socket and bind to port
 	socket_setup(server_fd, opt, address);
 
-	bool end_transmission = false;
-
 	int new_socket;
 	//listening for connection
 	printf("listening...\n");
@@ -95,15 +93,20 @@ int main(int argc, char const* argv[]){
 	*/
 
 	//in principle this is the same code, but what's happening whenever that's different?
-	int tranmission_number = 0;
-	while(tranmission_number < 2){
+	int transmission_number = 0;
+	bool transmission = true;
+	while(transmission == true){
 		buffer = (char*)malloc(sizeof(char) * 1024);
 		valread = read(new_socket, buffer, 1024 - 1);
+		if(valread == 0){
+			transmission = false;
+			break;
+		}
 		printf("recieved message: %s\n", buffer);
 		printf("sending return message...\n");
 		send(new_socket, buffer, strlen(buffer), 0);
 		free(buffer);
-		tranmission_number++;
+		transmission_number++;
 	}
 
 
