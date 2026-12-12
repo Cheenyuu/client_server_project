@@ -1,0 +1,27 @@
+we innitialize an address, a file descriptor, and a socket.
+
+do I need to define the server ip addr in order to establish a connection?
+
+"bind()" matters, but why?
+
+127.0.0.1 is a standard loopback IP address that points back to your own address.
+
+
+Components of Socket Programming
+	- i need to try to understand exactly why the sockets would connect and why
+	they aren't connecting constantly between the two defined...
+
+sockets are just a combinaton of an IP address and the port that is associated with it.
+Example:
+192.168.1.1:8080
+
+there's two types: TCP socket and UDP socket. 
+
+So the client server model...
+
+For the server you would define a socket, bind it, then listen and accept.
+
+For the client you would just create the socket then connect
+
+Then after that, you've established a connection and the system will accept
+traffic... I think

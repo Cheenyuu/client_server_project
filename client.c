@@ -1,0 +1,55 @@
+#include <arpa/inet.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#include <stdlib.h>
+#define PORT 8080
+
+int main(int argc, char const* argv[]){
+
+	int status, valread, client_fd;
+	struct sockaddr_in serv_addr;
+	char* hello = "Hello from client";
+	char buffer[1024] = { 0 };
+
+	if((client_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0){
+		printf("\n Socket creation error \n");
+		return -1;
+	}
+
+	serv_addr.sin_family = AF_INET;
+	serv_addr.sin_port = htons(PORT);
+
+
+	//convert IPv4 and IPv6 addr from text to binary
+	if(inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr) <= 0){
+		printf("\nInvalid address/Address is not supported\n");
+		return -1;
+	}
+
+	if((status =  connect(client_fd,(struct sockaddr*)&serv_addr, sizeof(serv_addr))) <0){
+		printf("\nConnection Failed\n");
+		return -1;
+	}
+
+	char message[30] = {0};
+	printf("send a message to the server:");
+	scanf("%s", message);
+	printf("message sent: %s\n", message);
+	send(client_fd, message, strlen(message), 0);
+
+	//bool end_transmission = false;
+
+	/*while(end_transmission == false){
+		char* message = (char*)malloc(sizeof(char) * 30);
+		printf("Send a message to the server:");
+		scanf("%s", message);
+		printf("message sent: %s\n", message);
+		send(client_fd, message, strlen(message), 0);
+		//free(message);
+	}*/
+
+	close(client_fd);
+	return 0;
+}
