@@ -8,7 +8,7 @@
 
 int main(int argc, char const* argv[]){
 
-	int status, valread, client_fd;
+	int status, client_fd;
 	struct sockaddr_in serv_addr;
 	char* hello = "Hello from client";
 	char buffer[1024] = { 0 };
@@ -38,6 +38,10 @@ int main(int argc, char const* argv[]){
 	scanf("%s", message);
 	printf("message sent: %s\n", message);
 	send(client_fd, message, strlen(message), 0);
+
+	ssize_t valread;
+	valread = read(client_fd, buffer, 1024-1);
+	printf("%s\n", buffer);
 
 	//bool end_transmission = false;
 

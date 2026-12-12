@@ -43,7 +43,8 @@ int main(int argc, char const* argv[]){
 	socklen_t addrlen = sizeof(address);
 
 	//empty buffer
-	char buffer[1024] = {0};
+	//char buffer[1024] = {0};
+	char* buffer = (char*)malloc(sizeof(char) * 1024);
 
 	//set socket and bind to port
 	socket_setup(server_fd, opt, address);
@@ -65,9 +66,17 @@ int main(int argc, char const* argv[]){
 
 	ssize_t valread;
 	while(end_transmission == false){
+		buffer = (char*)malloc(sizeof(char) * 1024);
+		//I would need to reallocate it, freeing it means...
 		valread = read(new_socket, buffer, 1024 - 1);
-		printf("%s\n", buffer);
+		printf("recieved message: %s\n", buffer);
+		printf("sending return message...\n");
+		send(new_socket, buffer, strlen(buffer), 0);
 		//now I need to figure out how to stop and listen again...
+		//so i need to get it to stop, it will read once but it doesn't wait again.
+		//can i free the buffer?
+		free(buffer);
+
 	}
 
 	close(new_socket);
