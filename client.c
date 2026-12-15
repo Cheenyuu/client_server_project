@@ -5,11 +5,13 @@
 #include <unistd.h>
 #include <stdlib.h>
 #define PORT 8080
+#define BUFFER_SIZE 1024
 
 //stackoverflow.com/questions/20064850/how-to-input-multi-word-string-in-c
 #define OK 0
 #define NO_INPUT 1
 #define TOO_LONG 2
+//now I need to try to understand the function in order to get why it's not sending...
 static int getLine(char *prompt, char *buff, size_t size){
 	int ch, extra;
 
@@ -37,7 +39,6 @@ int main(int argc, char const* argv[]){
 
 	int status, client_fd;
 	struct sockaddr_in serv_addr;
-	char* hello = "Hello from client";
 
 	if((client_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0){
 		printf("\n Socket creation error \n");
@@ -78,10 +79,11 @@ int main(int argc, char const* argv[]){
 	int rc;
 
 	while(transmission == true){
-		message = (char*)malloc(sizeof(char) * 1024);
+		message = malloc(sizeof(char) * BUFFER_SIZE);
+		printf("message size: %lu\n", sizeof(message));
 		//printf("send messsage to server: ");
 		//scanf("%s", message);
-		rc = getLine("send message to server: ", message, sizeof(message));
+		rc = getLine("send message to server: ", message, BUFFER_SIZE);
 		if(rc == NO_INPUT){
 			printf("\nPlease send a message\n");
 			continue;
